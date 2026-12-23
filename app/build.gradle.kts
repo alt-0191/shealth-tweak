@@ -6,22 +6,43 @@ plugins {
 }
 
 android {
-    namespace = "com.dev.alt0191.shealthtweak"
+    namespace = "dev.alt0191.shealthtweak"
     compileSdk {
         version = release(37)
     }
 
+    val releaseSigningPropertyNames = listOf(
+        "releaseStoreFile",
+        "releaseStorePassword",
+        "releaseKeyAlias",
+        "releaseKeyPassword",
+    )
+    val hasReleaseSigningProperties = releaseSigningPropertyNames.all {
+        !providers.gradleProperty(it).orNull.isNullOrBlank()
+    }
+
     defaultConfig {
-        applicationId = "com.dev.alt0191.shealthtweak"
+        applicationId = "dev.alt0191.shealthtweak"
         minSdk = 29
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 7
+        versionName = "2.0.2"
     }
 
     buildFeatures {
         buildConfig = true
         compose = true
+    }
+
+    signingConfigs {
+        create("release") {
+            if (hasReleaseSigningProperties) {
+                storeFile = rootProject.file(providers.gradleProperty("releaseStoreFile").get())
+                storePassword = providers.gradleProperty("releaseStorePassword").get()
+                keyAlias = providers.gradleProperty("releaseKeyAlias").get()
+                keyPassword = providers.gradleProperty("releaseKeyPassword").get()
+            }
+        }
     }
 
     buildTypes {
@@ -31,8 +52,14 @@ android {
             isDebuggable = true
         }
         release {
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            isDebuggable = false
+            signingConfig = signingConfigs["release"].takeIf { hasReleaseSigningProperties }
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
     compileOptions {
@@ -72,4 +99,5 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    testImplementation(libs.junit)
 }

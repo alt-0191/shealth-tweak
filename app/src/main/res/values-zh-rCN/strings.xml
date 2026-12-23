@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">SHealth Tweak</string>
     <string name="app_tagline">Samsung Health 调试开关</string>
-    <string name="module_description">强制开启 Samsung Health FeatureList，绕过开发者密钥验证</string>
+    <string name="module_description">适用于 Samsung Health、Health Monitor 与 Galaxy Watch Manager 的 Xposed 模块</string>
     <string name="tab_features">功能</string>
     <string name="tab_settings">设置</string>
     <string name="status_activated">模块已激活</string>
@@ -13,8 +13,8 @@
     <string name="lang_en">English</string>
     <string name="loading_framework">正在连接框架…</string>
     <string name="restart_apply">应用并重启</string>
-    <string name="restart_desc">关闭并重启 Samsung Health 使设置生效</string>
-    <string name="restarting">正在重启 Samsung Health…</string>
+    <string name="restart_desc">重启相关应用使设置生效</string>
+    <string name="restarting">正在重启相关应用…</string>
     <string name="section_appearance">外观</string>
     <string name="section_general">通用</string>
     <string name="section_about">关于</string>
@@ -24,8 +24,11 @@
     <string name="dark_dark">深色</string>
     <string name="dynamic_color">动态取色</string>
     <string name="dynamic_color_desc">跟随壁纸生成 Material You 配色</string>
+    <string name="hide_launcher_icon">隐藏桌面图标</string>
+    <string name="hide_launcher_icon_desc">可从 LSPosed 重新打开本模块并恢复图标。</string>
+    <string name="launcher_icon_error">无法读取或更改桌面图标设置</string>
     <string name="restore_default">恢复默认</string>
-    <string name="restore_default_desc">开发者模式开 · 地区伪装关</string>
+    <string name="restore_default_desc">仅开发者模式默认开启</string>
     <string name="reset">重置</string>
     <string name="reset_done">已恢复</string>
     <string name="label_version">版本</string>
@@ -36,6 +39,16 @@
     <string name="feature_dev_mode_desc">解锁 FeatureList 全部调试功能，跳过开发者密钥验证</string>
     <string name="feature_region">地区伪装</string>
     <string name="feature_region_desc">把地区改写为所选地区，解除地区限制</string>
+    <string name="section_experimental">实验功能</string>
+    <string name="feature_hidden_features">隐藏功能</string>
+    <string name="feature_hidden_features_desc">解锁动画报告、跑鞋里程、相机 OCR、生命体征和活力入口。</string>
+    <string name="feature_health_assist">Health Assist / ScanMeal</string>
+    <string name="feature_health_assist_desc">放宽本地限制，云端服务仍可能不可用。</string>
+    <string name="feature_perimenopause">围经期自评</string>
+    <string name="feature_perimenopause_desc">显示围经期自评和重测入口，不修改周期记录。</string>
+    <string name="feature_health_monitor_compat">手表血压兼容</string>
+    <string name="feature_health_monitor_compat_desc">放宽手机厂商、地区、年龄与 Root 检查；需兼容手表和血压校准。</string>
+    <string name="health_monitor_scope_missing">请在 LSPosed 中勾选 Samsung Health Monitor 和 Galaxy Watch Manager。</string>
     <string name="region_kr">韩国</string>
     <string name="region_cn">中国</string>
     <string name="region_jp">日本</string>
@@ -48,4 +61,27 @@
     <string name="region_in">印度</string>
     <string name="region_sg">新加坡</string>
     <string name="region_au">澳大利亚</string>
+    <string name="back">返回</string>
+    <string name="about">关于</string>
+    <string name="project">项目</string>
+    <string name="author">作者</string>
+    <string name="source_code">源代码</string>
+    <string name="help">帮助</string>
+    <string name="help_setup">在 LSPosed 中勾选 Samsung Health；手表兼容还需 Health Monitor 和 Galaxy Watch Manager。</string>
+    <string name="help_restart">点击“应用并重启”，相关应用会按改动重启。</string>
+    <string name="help_launcher_icon">隐藏桌面图标后，可从 LSPosed 的模块入口重新打开本页面并恢复图标。</string>
+    <string name="restore">恢复默认</string>
+    <string name="reset_help">将全部功能恢复默认，桌面图标开关不受影响。</string>
+    <string name="no_browser">没有可用的浏览器</string>
+    <string name="target_version_format">%1$s %2$s (%3$d)</string>
+    <string name="target_not_installed">未找到 Samsung Health</string>
+    <string name="framework_preferences_unavailable">LSPosed 已连接，但尚未取得远程设置。</string>
+    <string name="module_details">模块详情</string>
+    <string name="section_features">功能</string>
+    <string name="region_label">伪装的地区</string>
+    <string name="theme">主题</string>
+    <string name="discard_changes">放弃更改</string>
+    <string name="scope_required_to_apply">在 LSPosed 中勾选 Samsung Health；手表兼容还需 Health Monitor 和 Galaxy Watch Manager。</string>
+    <string name="applied_restarting">设置已应用，正在重启相关应用…</string>
+    <string name="apply_failed">应用失败，请重试</string>
 </resources>
